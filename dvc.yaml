@@ -1,0 +1,50 @@
+stages:
+  validate_data:
+    cmd: python src/bank_marketing/validation/__main__.py
+    deps:
+      - data/bronze/bank-additional.csv
+      - src/bank_marketing/validation/validate_data.py
+      - src/bank_marketing/validation/great_expectations.py
+    outs:
+      - great_expectations/uncommitted/validations
+      - great_expectations/checkpoints
+      - great_expectations/expectations
+      - great_expectations/data_docs/local_site
+  preprocess_data:
+    cmd: python -m bank_marketing.pipeline.preprocess
+    deps:
+      - data/bronze/bank-additional.csv
+      - src/bank_marketing/data/preprocess.py
+      - src/bank_marketing/pipeline/preprocess.py
+      - src/bank_marketing/tracking/lineage.py
+    outs:
+      - data/silver/bank_additional_processed.csv
+      - data/gold/bank_additional_model_ready.csv
+  train_model:
+    cmd: python -m bank_marketing.pipeline.train
+    deps:
+      - data/gold/bank_additional_model_ready.csv
+      - src/bank_marketing/models/train.py
+      - src/bank_marketing/pipeline/train.py
+      - src/bank_marketing/tracking/lineage.py
+    outs:
+      - models/logistic_regression.joblib
+      - models/champion_summary.json
+  build_feast_features:
+    cmd: python -m bank_marketing.features.build_feature_store
+    deps:
+      - data/gold/bank_additional_model_ready.csv
+      - feature_repo/feature_store.yaml
+      - feature_repo/features.py
+      - src/bank_marketing/features/build_feature_store.py
+    outs:
+      - feature_repo/data/bank_marketing_features.parquet
+  generate_evidently_report:
+    cmd: python -m bank_marketing.monitoring.evidently_reports
+    deps:
+      - data/bronze/bank-additional.csv
+      - data/silver/bank_additional_processed.csv
+      - src/bank_marketing/monitoring/evidently_reports.py
+    outs:
+      - reports/evidently/data_drift_report.html
+      - reports/evidently/data_drift_report.json

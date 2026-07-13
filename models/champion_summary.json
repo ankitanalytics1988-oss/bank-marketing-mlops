@@ -1,0 +1,13 @@
+{
+  "run_id": "9fd46e7f78294a5486a13869773e4c18",
+  "metrics": {
+    "accuracy": 0.8992718446601942,
+    "precision": 0.528,
+    "recall": 0.7333333333333333,
+    "f1": 0.6139534883720931,
+    "roc_auc": 0.9383742052679382,
+    "c_stat": 0.9383742052679382,
+    "threshold": 0.35
+  },
+  "model_path": "D:\\ISB\\CT-1\\bank-marketing-mlops\\models\\logistic_regression.joblib"
+}

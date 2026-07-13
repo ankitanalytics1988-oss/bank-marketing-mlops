@@ -1,0 +1,142 @@
+schema: '2.0'
+stages:
+  validate_data:
+    cmd: python src/bank_marketing/validation/__main__.py
+    deps:
+    - path: data/bronze/bank-additional.csv
+      hash: md5
+      md5: 0e29c0d99c654bbe83c42097c97743ed
+      size: 515246
+    - path: src/bank_marketing/validation/great_expectations.py
+      hash: md5
+      md5: 72dc8ca9b89800414d8257a700f17afd
+      size: 6801
+    - path: src/bank_marketing/validation/validate_data.py
+      hash: md5
+      md5: a817617714348b389c32cebf7cf8811a
+      size: 5041
+    outs:
+    - path: great_expectations/checkpoints
+      hash: md5
+      md5: 560ef0a55fe0a0a58c3d83a74dbde3dd.dir
+      size: 503
+      nfiles: 1
+    - path: great_expectations/data_docs/local_site
+      hash: md5
+      md5: 7a0e9863fcfefb4d84f3435913f2cada.dir
+      size: 6476
+      nfiles: 1
+    - path: great_expectations/expectations
+      hash: md5
+      md5: a5b51d66c0b577fd3a9204cb9d76d627.dir
+      size: 7538
+      nfiles: 1
+    - path: great_expectations/uncommitted/validations
+      hash: md5
+      md5: c5dd62bdeefe00c07bd1cc2a6c70eb1a.dir
+      size: 5804
+      nfiles: 1
+  preprocess_data:
+    cmd: python -m bank_marketing.pipeline.preprocess
+    deps:
+    - path: data/bronze/bank-additional.csv
+      hash: md5
+      md5: 0e29c0d99c654bbe83c42097c97743ed
+      size: 515246
+    - path: src/bank_marketing/data/preprocess.py
+      hash: md5
+      md5: 0a2e3e750d50509f10badaee87de9780
+      size: 3611
+    - path: src/bank_marketing/pipeline/preprocess.py
+      hash: md5
+      md5: 3999d459e4efd4322fdbb5760d4524b6
+      size: 1080
+    - path: src/bank_marketing/tracking/lineage.py
+      hash: md5
+      md5: 203b60a32cac30120d3984ee96314f5c
+      size: 2696
+    outs:
+    - path: data/gold/bank_additional_model_ready.csv
+      hash: md5
+      md5: ccfd65ab2e1ac56739a859879a873237
+      size: 1898089
+    - path: data/silver/bank_additional_processed.csv
+      hash: md5
+      md5: 0e7285af70535f06e6aabc08ffb31e40
+      size: 1874193
+  train_model:
+    cmd: python -m bank_marketing.pipeline.train
+    deps:
+    - path: data/gold/bank_additional_model_ready.csv
+      hash: md5
+      md5: ccfd65ab2e1ac56739a859879a873237
+      size: 1898089
+    - path: src/bank_marketing/models/train.py
+      hash: md5
+      md5: 4e96027f6d9204c0c33a7e46a27bb014
+      size: 2900
+    - path: src/bank_marketing/pipeline/train.py
+      hash: md5
+      md5: 60f9ef25202e4e44891f119e1ce3ba83
+      size: 1557
+    - path: src/bank_marketing/tracking/lineage.py
+      hash: md5
+      md5: 203b60a32cac30120d3984ee96314f5c
+      size: 2696
+    outs:
+    - path: models/champion_summary.json
+      hash: md5
+      md5: af1d807c408da4b64f8b2dbb090acc5f
+      size: 388
+    - path: models/logistic_regression.joblib
+      hash: md5
+      md5: ba9da7391477bbb987394a8f31cd5569
+      size: 2731
+  build_feast_features:
+    cmd: python -m bank_marketing.features.build_feature_store
+    deps:
+    - path: data/gold/bank_additional_model_ready.csv
+      hash: md5
+      md5: ccfd65ab2e1ac56739a859879a873237
+      size: 1898089
+    - path: feature_repo/feature_store.yaml
+      hash: md5
+      md5: 26c2908b9d47a1d5332f37dc6f7485c5
+      size: 189
+    - path: feature_repo/features.py
+      hash: md5
+      md5: 5379d52336185c4db9956319c3bbe58a
+      size: 1137
+    - path: src/bank_marketing/features/build_feature_store.py
+      hash: md5
+      md5: 9748020930e2c7b4c7f747338f6a98ff
+      size: 1691
+    outs:
+    - path: feature_repo/data/bank_marketing_features.parquet
+      hash: md5
+      md5: fc82c3b7748fbc876103661ba56df7d6
+      size: 141672
+  generate_evidently_report:
+    cmd: python -m bank_marketing.monitoring.evidently_reports
+    deps:
+    - path: data/bronze/bank-additional.csv
+      hash: md5
+      md5: 0e29c0d99c654bbe83c42097c97743ed
+      size: 515246
+    - path: data/silver/bank_additional_processed.csv
+      hash: md5
+      md5: 0e7285af70535f06e6aabc08ffb31e40
+      size: 1874193
+    - path: src/bank_marketing/monitoring/evidently_reports.py
+      hash: md5
+      md5: f7ee793940d2874da6a3799064a6b864
+      size: 3477
+    outs:
+    - path: reports/evidently/data_drift_report.html
+      hash: md5
+      md5: f9b9c68327b5b8931ce857fb5fb5cdd3
+      size: 4014015
+    - path: reports/evidently/data_drift_report.json
+      hash: md5
+      md5: e372bd6e2680facfad6fa17fd14325d0
+      size: 10411

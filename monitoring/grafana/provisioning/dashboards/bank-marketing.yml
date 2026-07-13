@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: Bank Marketing Dashboards
+    orgId: 1
+    folder: Bank Marketing MLOps
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

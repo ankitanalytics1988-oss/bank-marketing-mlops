@@ -1,0 +1,210 @@
+{
+  "success": true,
+  "row_count": 4119,
+  "columns": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "day_of_week",
+    "duration",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome",
+    "emp.var.rate",
+    "cons.price.idx",
+    "cons.conf.idx",
+    "euribor3m",
+    "nr.employed",
+    "y"
+  ],
+  "dtypes": {
+    "age": "int64",
+    "job": "str",
+    "marital": "str",
+    "education": "str",
+    "default": "str",
+    "housing": "str",
+    "loan": "str",
+    "contact": "str",
+    "month": "str",
+    "day_of_week": "str",
+    "duration": "int64",
+    "campaign": "int64",
+    "pdays": "int64",
+    "previous": "int64",
+    "poutcome": "str",
+    "emp.var.rate": "float64",
+    "cons.price.idx": "float64",
+    "cons.conf.idx": "float64",
+    "euribor3m": "float64",
+    "nr.employed": "float64",
+    "y": "str"
+  },
+  "expected_types": {
+    "age": "int64",
+    "job": "object",
+    "marital": "object",
+    "education": "object",
+    "default": "object",
+    "housing": "object",
+    "loan": "object",
+    "contact": "object",
+    "month": "object",
+    "day_of_week": "object",
+    "duration": "int64",
+    "campaign": "int64",
+    "pdays": "int64",
+    "previous": "int64",
+    "poutcome": "object",
+    "emp.var.rate": "float64",
+    "cons.price.idx": "float64",
+    "cons.conf.idx": "float64",
+    "euribor3m": "float64",
+    "nr.employed": "float64",
+    "y": "object"
+  },
+  "descriptions": {
+    "age": "Age of the client",
+    "job": "Type of job",
+    "marital": "Marital status",
+    "education": "Education level",
+    "default": "Has credit in default?",
+    "housing": "Has housing loan?",
+    "loan": "Has personal loan?",
+    "contact": "Contact communication type",
+    "month": "Last contact month of year",
+    "day_of_week": "Last contact day of the week",
+    "duration": "Last contact duration in seconds",
+    "campaign": "Number of contacts performed during this campaign",
+    "pdays": "Number of days since previous contact",
+    "previous": "Number of contacts performed before this campaign",
+    "poutcome": "Outcome of previous marketing campaign",
+    "emp.var.rate": "Employment variation rate",
+    "cons.price.idx": "Consumer price index",
+    "cons.conf.idx": "Consumer confidence index",
+    "euribor3m": "Euribor 3 month rate",
+    "nr.employed": "Number of employees",
+    "y": "Outcome variable (yes/no)"
+  },
+  "validation_result": {
+    "table": {
+      "row_count": {
+        "observed_value": 4119
+      }
+    },
+    "columns": {
+      "age": {
+        "dtype": "int64",
+        "expected_dtype": "int64",
+        "description": "Age of the client"
+      },
+      "job": {
+        "dtype": "str",
+        "expected_dtype": "object",
+        "description": "Type of job"
+      },
+      "marital": {
+        "dtype": "str",
+        "expected_dtype": "object",
+        "description": "Marital status"
+      },
+      "education": {
+        "dtype": "str",
+        "expected_dtype": "object",
+        "description": "Education level"
+      },
+      "default": {
+        "dtype": "str",
+        "expected_dtype": "object",
+        "description": "Has credit in default?"
+      },
+      "housing": {
+        "dtype": "str",
+        "expected_dtype": "object",
+        "description": "Has housing loan?"
+      },
+      "loan": {
+        "dtype": "str",
+        "expected_dtype": "object",
+        "description": "Has personal loan?"
+      },
+      "contact": {
+        "dtype": "str",
+        "expected_dtype": "object",
+        "description": "Contact communication type"
+      },
+      "month": {
+        "dtype": "str",
+        "expected_dtype": "object",
+        "description": "Last contact month of year"
+      },
+      "day_of_week": {
+        "dtype": "str",
+        "expected_dtype": "object",
+        "description": "Last contact day of the week"
+      },
+      "duration": {
+        "dtype": "int64",
+        "expected_dtype": "int64",
+        "description": "Last contact duration in seconds"
+      },
+      "campaign": {
+        "dtype": "int64",
+        "expected_dtype": "int64",
+        "description": "Number of contacts performed during this campaign"
+      },
+      "pdays": {
+        "dtype": "int64",
+        "expected_dtype": "int64",
+        "description": "Number of days since previous contact"
+      },
+      "previous": {
+        "dtype": "int64",
+        "expected_dtype": "int64",
+        "description": "Number of contacts performed before this campaign"
+      },
+      "poutcome": {
+        "dtype": "str",
+        "expected_dtype": "object",
+        "description": "Outcome of previous marketing campaign"
+      },
+      "emp.var.rate": {
+        "dtype": "float64",
+        "expected_dtype": "float64",
+        "description": "Employment variation rate"
+      },
+      "cons.price.idx": {
+        "dtype": "float64",
+        "expected_dtype": "float64",
+        "description": "Consumer price index"
+      },
+      "cons.conf.idx": {
+        "dtype": "float64",
+        "expected_dtype": "float64",
+        "description": "Consumer confidence index"
+      },
+      "euribor3m": {
+        "dtype": "float64",
+        "expected_dtype": "float64",
+        "description": "Euribor 3 month rate"
+      },
+      "nr.employed": {
+        "dtype": "float64",
+        "expected_dtype": "float64",
+        "description": "Number of employees"
+      },
+      "y": {
+        "dtype": "str",
+        "expected_dtype": "object",
+        "description": "Outcome variable (yes/no)"
+      }
+    }
+  }
+}

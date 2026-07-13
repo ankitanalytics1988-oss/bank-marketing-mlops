@@ -1,0 +1,50 @@
+# Python bytecode and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+src/*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Test, lint, coverage, and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+coverage.xml
+htmlcov/
+.matplotlib/
+*.ipynb_checkpoints/
+
+# Editor and OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.deploy/
+
+# Local runtime artifacts
+mlruns/
+mlflow.db
+great_expectations/uncommitted/
+great_expectations/data_docs/
+reports/evidently/
+feature_repo/data/*.parquet
+feature_repo/data/*.db
+
+# DVC local cache/state
+.dvc/tmp/
+.dvc/cache/
+
+# Keep the small production model artifact tracked for API tests/deployment.
+models/*.pkl
