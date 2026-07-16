@@ -1,6 +1,6 @@
 # Bank Marketing MLOps
 
-End-to-end MLOps project for the UCI Bank Marketing additional dataset. The project includes data validation, feature preparation, model training utilities, MLflow tracking helpers, OpenLineage/Marquez lineage, Feast feature store configuration, Evidently drift reports, Prometheus/Grafana API monitoring, a FastAPI inference service, DVC pipeline metadata, Docker support, and GitHub Actions CI.
+End-to-end MLOps project for the UCI Bank Marketing additional dataset. The project includes data validation, feature preparation, model training utilities, incremental model updates, MLflow tracking helpers, OpenLineage/Marquez lineage, Feast feature store configuration, Evidently drift reports, Prometheus/Grafana API monitoring, a FastAPI inference service, DVC pipeline metadata, Docker support, and GitHub Actions CI.
 
 ## Project Structure
 
@@ -45,6 +45,48 @@ python -m dvc status
 ```
 
 The DVC pipeline now runs validation, preprocessing, model training, Feast offline feature generation, and Evidently reporting.
+
+## Target Definition
+
+The model is built to predict whether a customer is likely to accept the bank term-deposit offer.
+
+```text
+target = 0 -> customer is not likely to accept
+target = 1 -> customer is likely to accept
+```
+
+For raw Bank Marketing data, `y="yes"` is mapped to `target=1` and `y="no"` is mapped to `target=0`. The API response `probability` is the estimated probability for `target=1`.
+
+## Incremental Learning
+
+The champion model is trained with `SGDClassifier(loss="log_loss")`, which supports `partial_fit` for incremental updates and still exposes `predict_proba` for the FastAPI service.
+
+Run the full batch training pipeline first:
+
+```bash
+python -m dvc repro
+```
+
+Then update the saved model with a new labelled CSV batch. The batch can be model-ready data containing `target`, or raw Bank Marketing data containing `y`; feature columns are aligned to the saved model before `partial_fit` is called.
+
+```bash
+python -m bank_marketing.models.incremental_update ^
+  --model-path models/logistic_regression.joblib ^
+  --new-data-path data/new/bank_additional_new_batch.csv ^
+  --metrics-path models/incremental_update_metrics.json
+```
+
+By default this updates `models/logistic_regression.joblib` in place. To write a separate artifact, add:
+
+```bash
+--output-model-path models/logistic_regression_incremental.joblib
+```
+
+After changing model code or updating the Dockerized app, rebuild and redeploy the image used by EC2:
+
+```bash
+docker build -t bank-marketing-mlops .
+```
 
 ## OpenLineage and Marquez
 

@@ -43,3 +43,17 @@ def test_training_pipeline_outputs_metrics(tmp_path):
     assert model is not None
     assert set(metrics) >= {"accuracy", "precision", "recall", "f1", "roc_auc", "c_stat"}
     assert 0 <= metrics["accuracy"] <= 1
+
+
+def test_target_one_means_customer_likely_to_accept():
+    df = pd.DataFrame(
+        {
+            "duration": [100, 300],
+            "campaign": [1, 2],
+            "y": ["no", "yes"],
+        }
+    )
+
+    _, y = prepare_training_data(df)
+
+    assert y.tolist() == [0, 1]

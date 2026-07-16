@@ -67,5 +67,5 @@ class PredictionRequest(BaseModel):
 
 
 class PredictionResponse(BaseModel):
-    prediction: int
-    probability: float
+    prediction: int = Field(..., description="0 = not likely to accept, 1 = likely to accept")
+    probability: float = Field(..., description="Estimated probability for target class 1: likely to accept")

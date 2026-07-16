@@ -25,7 +25,7 @@ def main() -> None:
         model, _, _, metrics = train_model(X, y, model_path=MODEL_PATH)
         run_id = log_experiment(
             run_name="dvc-train",
-            params={"model_type": "logistic_regression", "threshold": metrics["threshold"]},
+            params={"model_type": "sgd_log_loss_incremental", "threshold": metrics["threshold"]},
             metrics={key: float(value) for key, value in metrics.items()},
             model=model,
             artifact_path=MODEL_PATH,
